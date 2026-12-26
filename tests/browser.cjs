@@ -23,7 +23,9 @@ const path = require("node:path"),
     const click = (selector) => p.locator(selector).click(),
       text = (selector) => p.locator(selector).innerText(),
       count = (selector) => p.locator(selector).count();
-    await p.goto(pathToFileURL(path.resolve("index.html")).href);
+    await p.goto(
+      pathToFileURL(path.resolve(process.argv[3] || "index.html")).href,
+    );
     const cd = await p.context().newCDPSession(p);
     const heap = async () => {
       await cd.send("HeapProfiler.collectGarbage");

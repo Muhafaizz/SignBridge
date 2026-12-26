@@ -20,3 +20,10 @@ jobs:
       - run: node tests/browser.cjs chrome
       - if: runner.os == 'Windows'
         run: node tests/browser.cjs msedge
+      - name: Verify portable build
+        run: |
+          node portable.cjs
+          node tests/browser.cjs chrome SignBridge.html
+      - name: Test model on a public fixture
+        if: matrix.os == 'windows-2025' && github.event_name == 'push'
+        run: node tests/model.cjs chrome

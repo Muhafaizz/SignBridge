@@ -41,7 +41,9 @@ const cached = (url) =>
                 : "application/octet-stream",
         });
       });
-    await p.goto(pathToFileURL(path.resolve("index.html")).href);
+    await p.goto(
+      pathToFileURL(path.resolve(process.argv[4] || "index.html")).href,
+    );
     const fixture = async (url) => {
       if (cache) return fs.readFileSync(cached(url));
       const res = await fetch(url);
